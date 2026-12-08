@@ -10,6 +10,10 @@ on:
       - '*'
 permissions:
   contents: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check-format:
     name: Check Formatting 🔍
@@ -33,6 +37,7 @@ jobs:
     defaults:
       run:
         shell: bash
+    timeout-minutes: 30
     steps:
       - name: Check Release Tag ☑️
         id: check
